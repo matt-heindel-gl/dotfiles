@@ -200,6 +200,18 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/bash $HOME/.claude/skills/worktree-sweep/sweep.sh --daily",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
