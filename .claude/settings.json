@@ -100,12 +100,29 @@
       "Bash(chmod *)",
       "Bash(env *)"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "/Users/mheindel/code"
+    ]
   },
   "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash $HOME/.claude/statusline-command.sh"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 $HOME/.claude/hooks/worktree-guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
@@ -115,7 +132,8 @@
     "datadog@claude-plugins-official": true,
     "design-docs@goodleap-plugins": true,
     "writing-docs@goodleap-plugins": true,
-    "postman@claude-plugins-official": true
+    "postman@claude-plugins-official": true,
+    "ops@goodleap-plugins": true
   },
   "extraKnownMarketplaces": {
     "claude-hud": {
@@ -144,9 +162,5 @@
   "editorMode": "vim",
   "preferredNotifChannel": "iterm2_with_bell",
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true,
-  "defaultMode": "acceptEdits",
-  "additionalDirectories": [
-    "/Users/mheindel/code"
-  ]
+  "voiceEnabled": true
 }
