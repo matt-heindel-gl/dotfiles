@@ -184,10 +184,6 @@
     ]
   },
   "model": "opus",
-  "statusLine": {
-    "type": "command",
-    "command": "bash $HOME/.claude/statusline-command.sh"
-  },
   "hooks": {
     "PreToolUse": [
       {
@@ -214,6 +210,10 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/.claude/statusline-command.sh"
+  },
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true,
     "figma@claude-plugins-official": true,
@@ -236,7 +236,8 @@
       "source": {
         "source": "git",
         "url": "https://github.com/loanpal-engineering/claude-code-plugin-marketplace.git"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "effortLevel": "xhigh",
@@ -248,6 +249,7 @@
   "advisorModel": "opus",
   "tui": "fullscreen",
   "autoDreamEnabled": true,
+  "autoMemoryDirectory": "~/.claude/projects/-Users-mheindel-code/memory",
   "theme": "dark",
   "editorMode": "vim",
   "preferredNotifChannel": "iterm2_with_bell",
